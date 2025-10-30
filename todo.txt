@@ -1,0 +1,143 @@
+﻿C++ PLATFORMER GAME - DEVELOPMENT TODO LIST
+===========================================
+
+GOAL:
+-----
+A simple 2D platformer built in C++ using rectangles for all entities.
+Includes player movement, gravity, collision, level progression, menu, pause, and settings screens.
+
+
+------------------------------------------------------
+1. CORE GAME SETUP
+------------------------------------------------------
+- Initialize game window (SFML, SDL2, or Raylib recommended)
+- Create main game loop (Input → Update → Render)
+- Set up delta time for smooth movement
+- Define basic constants (gravity, window size, player speed, etc.)
+
+
+------------------------------------------------------
+2. PLAYER SYSTEM
+------------------------------------------------------
+- Create a rectangular player
+- Implement:
+  - Movement (left, right, jump)
+  - Gravity (affects player’s vertical velocity)
+  - Collision detection with platforms and ground
+- Add reset or respawn behavior if player falls out of bounds
+
+
+------------------------------------------------------
+3. LEVEL SYSTEM
+------------------------------------------------------
+- Design a Level structure/class
+- Store:
+  - Platform rectangles
+  - Start position for player
+  - Goal rectangle (to trigger next level)
+- Implement:
+  - Level loading (hardcoded or from text files)
+  - Collision handling with player
+  - Detection for reaching goal → load next level
+
+
+------------------------------------------------------
+4. GAME STATES
+------------------------------------------------------
+- Define main states:
+  - MAIN_MENU
+  - PLAYING
+  - PAUSED
+  - SETTINGS
+  - LEVEL_COMPLETE
+- Implement switching between states
+
+
+------------------------------------------------------
+5. MENU SYSTEM
+------------------------------------------------------
+- Main Menu:
+  - "Start Game"
+  - "Settings"
+  - "Quit"
+- Pause Menu:
+  - "Resume"
+  - "Restart Level"
+  - "Settings"
+  - "Main Menu"
+- Settings Menu:
+  - Example options (toggle sound, difficulty, etc.)
+- Use basic font rendering for menu text
+
+
+------------------------------------------------------
+6. GAME LOOP STRUCTURE
+------------------------------------------------------
+- While window open:
+  - Handle input
+  - Update current state (menu, playing, etc.)
+  - Render current state
+- Use a consistent frame rate or delta time system
+
+
+------------------------------------------------------
+7. COLLISION & PHYSICS
+------------------------------------------------------
+- Simple AABB (Axis-Aligned Bounding Box) collision checks
+- Player should stop when hitting a platform or the ground
+- Allow jumping only when on ground
+- Handle horizontal collisions (walls/platform edges)
+
+
+------------------------------------------------------
+8. LEVEL PROGRESSION
+------------------------------------------------------
+- When player touches goal rectangle:
+  - Load next level data
+  - Reset player position
+- Optionally show “Level Complete” screen
+
+
+------------------------------------------------------
+9. STRUCTURE / FILE ORGANIZATION
+------------------------------------------------------
+/project_root/
+│
+├── src/
+│   ├── main.cpp                → Entry point, game loop
+│   ├── Game.cpp / Game.h       → Controls main flow and state changes
+│   ├── Player.cpp / Player.h   → Player movement and collision logic
+│   ├── Level.cpp / Level.h     → Level data, loading, and goal detection
+│   ├── Menu.cpp / Menu.h       → Menu navigation and rendering
+│   ├── Utils.h                 → Constants, helper functions
+│
+├── assets/
+│   ├── fonts/                  → Menu and HUD fonts
+│   ├── levels/                 → Text files defining platforms and goals
+│
+├── build/                      → Compiled output
+│
+└── CMakeLists.txt (or Makefile)
+
+
+------------------------------------------------------
+10. POLISH / OPTIONAL FEATURES
+------------------------------------------------------
+- Add camera that follows the player
+- Basic sound effects (jump, goal reached)
+- Add score or timer
+- Add restart option on death
+- Add simple transitions between levels or menus
+
+
+------------------------------------------------------
+SUMMARY:
+------------------------------------------------------
+Start small — just one level, player movement, gravity, and collisions.
+Then build up menus, level switching, and polish later.
+
+Focus first on:
+1. Core gameplay (movement, physics)
+2. Level system
+3. Basic state handling (menus, pause)
+Once that’s stable, add fonts, settings, and more features.
